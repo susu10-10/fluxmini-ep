@@ -50,6 +50,8 @@ If given a production environment on Monday, could you design it, secure it, ope
 * **Target Completion:** 10 January 2027
 * **Execution Order:** Local validation (`kind`) → Cloud 1 completed end-to-end → Cloud 2 replicated to the same standard → Final evidence and recovery verification.
 
+## Acceptance tracker
+
 [## Acceptance tracker: 61 items](acceptance-tracker.md)
 
 ## Top 5 Risks & Mitigations
@@ -59,6 +61,6 @@ If given a production environment on Monday, could you design it, secure it, ope
 | **1** | **Laptop memory exhaustion (8 GB WSL2 cap)** causing `kind` or observability pods to OOM-crash. | Keep the local `kind` cluster to **1 control plane + 1 worker**, lower **Prometheus and Loki resource requests**, and **stop Falco during gate runs** to preserve RAM headroom. |
 | **2** | **Cloud cost overrun** from leaving EKS/AKS clusters or managed Postgres instances running idle. | Set hard billing alerts and budget caps on both AWS and Azure, use minimal node sizes, and destroy cloud stacks cleanly after gate verification. |
 | **3** | **Tools incompatible with WSL2 kernels (e.g., Falco)** blocking local progress. | Do not spend days debugging custom WSL2 kernels—validate Falco directly on managed cloud nodes (EKS/AKS) during cloud deployment. |
-| **4** | **AWS credit/deadline pressure** squeezing testing and recovery drills at the end of the timeline. | Build a minimum one-week schedule buffer before 10 January and complete Cloud 1 end-to-end before provisioning Cloud 2. |
+| **4** | **Deadline pressure** squeezing testing and recovery drills at the end of the timeline. | Build a minimum one-week schedule buffer before 10 January and complete Cloud 1 end-to-end before provisioning Cloud 2. |
 | **5** | **Multi-cloud configuration drift** from maintaining two cloud environments. | Reuse shared modules and Kubernetes manifests, enforce **one shared operational standard across both clouds**, and **build Cloud 1 completely end-to-end before starting Cloud 2** (per ADR-002). |
 

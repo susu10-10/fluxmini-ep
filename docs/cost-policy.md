@@ -2,8 +2,8 @@
 
 ## Budgets
 
-- AWS: ceiling $100, contingency $50. 
-- Azure: ceiling $65, contingency $34. Alerts at 50% and 80%. 
+- AWS: ceiling $100, contingency $50, with alerts at 50% and 80%.
+- Azure: ceiling $65, contingency $34, with alerts at 50% and 80%. 
 
 > Budgets only alert; they don't stop spending.
 
@@ -14,7 +14,7 @@ Record the session in the ledger below from real billing data, which points to `
 ## Never Rules
 
 1. Never destroy, the state backend and the backup storage.
-3. Never create	AWS Organizations or Control Tower.
+2. Never create	AWS Organizations or Control Tower.
 
 
 ## Session Guidelines
