@@ -17,7 +17,7 @@ Giving external CI credentials to deploy changes into our cluster, poses as a se
 
 ## Decision
 
-We will adopt the pull-based GitOps workflow with ArgoCD. ArgoCD runs inside the cluster and watches git and pulls changes in. The changes are then applied automatically to the cluster, and the pipeline never holds the cluster key or secrets. and the cluster is never directly modified by the pipeline, and choosing it over Flux, was the ability to inspect sync and health status across both clusters via the native ApplicationSet.
+We will adopt the pull-based GitOps workflow with ArgoCD. ArgoCD runs inside the cluster and watches git and pulls changes in. The changes are then applied automatically to the cluster, and the pipeline never holds the cluster key or secrets. and the cluster is never directly modified by the pipeline, and choosing it over Flux, was the ability to inspect sync, pod health status and configuration drift with it built-in web UI.
 
 ## Consequences
 

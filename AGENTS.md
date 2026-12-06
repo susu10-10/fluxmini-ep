@@ -23,70 +23,57 @@ Standard: Build it. Secure it. Break it. Recover it. Prove it
 Place files strictly in these directories (do not invent new top-level folders):
 
 ```
-├── .github
-    ├── workflows
+├── .github/
+    │   └── workflows/
 ├── README.md
-├── application
-├── architecture
-│   ├── adr
-│   │   ├── adr-001-miniflux.md
-│   │   ├── adr-002-cloudenv.md
-│   │   ├── adr-003-localenv.md
-│   │   ├── adr-004-gitops.md
-│   │   ├── adr-005-imgsigned.md
-│   │   └── adr-006-secret-scanner.md
-│   └── architecture-overview.md
+├── application/                     # Application code and resources
+├── architecture/
+│   ├── adr/                         # Architecture Decision Records
 ├── azure-devops
-├── disaster-recovery
-│   ├── backup
-│   ├── restore
-│   └── runbooks
-├── docs
-│   ├── charter.md
-│   ├── cost-policy.md
-│   ├── definition-of-done.md
-│   └── tool-versions.md
-├── evidence
-│   ├── cloud
-│   ├── monitoring
-│   ├── performance
-│   ├── recovery
-│   └── security
-│       └── SEC-000-precommit-block.txt
-├── incidents
-│   └── postmortems
-├── infrastructure
-│   ├── aws
-│   ├── azure
-│   ├── bootstrap
-│   └── modules
-├── kubernetes
-│   ├── base
-│   ├── monitoring
-│   ├── overlays
-│   │   ├── dev
-│   │   ├── local
-│   │   ├── prod
-│   │   └── staging
-│   └── policies
-├── observability
-│   ├── alerts
-│   ├── dashboards
-│   ├── grafana
-│   └── prometheus
-├── prompts
-│   └── adr-critique.md
+├── disaster-recovery/               # Disaster Recovery
+│   ├── backup/
+│   ├── restore/
+│   └── runbooks/
+├── docs/                            # Documentation
+├── evidence/                        # Evidence of compliance, testing, and other activities
+│   ├── cloud/
+│   ├── monitoring/
+│   ├── performance/
+│   ├── recovery/
+│   └── security/
+├── incidents/                      # Incident reports and postmortems
+│   └── postmortems/
+├── infrastructure/                 # Infrastructure as code
+│   ├── aws/
+│   ├── azure/
+│   ├── bootstrap/
+│   └── modules/
+├── kubernetes/                    # Kubernetes configurations
+│   ├── base/
+│   ├── monitoring/
+│   ├── overlays/
+│   │   ├── dev/
+│   │   ├── local/
+│   │   ├── prod/
+│   │   └── staging/
+│   └── policies/
+├── observability/              # Monitoring and observability
+│   ├── alerts/
+│   ├── dashboards/
+│   ├── grafana/
+│   └── prometheus/
+├── prompts/
 ├── scripts
-├── security
-│   ├── compliance
-│   ├── sast
-│   ├── sbom
-│   ├── scanning
-│   └── signing
-└── testing
-    ├── failure-injection
-    ├── integration
-    └── k6
+├── security/
+│   ├── compliance/
+│   ├── sast/
+│   ├── sbom/
+│   ├── scanning/
+│   └── signing/
+└── testing/
+    ├── failure-injection/
+    ├── integration/
+    └── k6/
 ```
 
 - **Definition of Done:** Every item must satisfy `docs/definition-of-done.md` before it counts as complete.
@@ -98,7 +85,7 @@ Place files strictly in these directories (do not invent new top-level folders):
 - **Do not create or edit** files in `architecture/adr/`, `docs/charter.md`, `architecture/threat-model.md`, or `incidents/postmortems/`. You may review, critique, and identify missing options or weak consequences, but never rewrite them first.
 - **Do not write first drafts** of human-owned documentation (`README.md` narrative, runbooks from scratch, LinkedIn posts); provide checklists, outlines, or critiques instead.
 - **Do not solve** Build gates, Break gates, or Explain gates on the user's first attempt. Mark against the rubric or give targeted diagnostic hints.
-- **Before generating code or multi-file changes**, list your assumptions and ask up to **5** clarifying questions (up to 5 only during deep architecture reviews) to eliminate guesses.
+- **Before generating code or multi-file changes**, list your assumptions and ask up to **5** clarifying questions (up to 6 only during deep architecture reviews) to eliminate guesses.
 - **Mark factual uncertainty:** Label claims about cloud limits, pricing, CLI flags, or versions as `certain`, `likely`, or `check this`, and point to official documentation (`docs.aws.amazon.com`, `learn.microsoft.com`, `kubernetes.io`, `developer.hashicorp.com`, `docs.github.com`).
 - **Write auditable diffs:** Keep changes minimal and explain non-obvious flags or security controls so the user can review every line and log accepted/rejected changes on the PR (F4).
 

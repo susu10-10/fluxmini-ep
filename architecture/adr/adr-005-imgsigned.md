@@ -24,6 +24,6 @@ We will implelment keyless image signing with Cosign and GitHub Actions OIDC, an
 
 - No long-lived signing keys to rotate and manage. when using OIDC via Fulcio/Rekor
 
-- Keyless signing depends on public Sigstore (Fulcio and Rekor) and OIDC being available, and an outage can block image build processes until resolved.
+- Keyless signing depends on public Sigstore (Fulcio and Rekor) and OIDC being available, and an outage can block the signing step in the image build processes until resolved.
 
 - Upstream third-party images (such as official PostgreSQL or Miniflux images) must either be mirrored and signed under our pipeline or explicitly handled in Kyverno policy rules so that valid infrastructure components are not blocked.

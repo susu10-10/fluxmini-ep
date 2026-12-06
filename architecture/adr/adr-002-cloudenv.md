@@ -25,6 +25,7 @@ What will stay the same:
 - Container images signed with Cosign and verified with Kyverno
 - CI security Scan using Betterleaks
 - CD deployment using pull-based GitOps workflowwith ArgoCD
+- Shard CI Security checks (Betterleaks, Trivy, Checkov, and SBOM)
 - Recource tagging and operational runbooks
 
 What differs:
