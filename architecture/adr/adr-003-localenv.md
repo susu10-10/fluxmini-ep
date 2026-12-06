@@ -5,7 +5,7 @@
 
 ## Context
 
-We want to test and validate our chosen application chosen locally before deploying to any cloud environment. Troubleshooting application bugs, database connectiions and environment configurations on cloud environments can be time-consuming and expensive. 
+We want to test and validate our chosen application locally before deploying to any cloud environment. Troubleshooting application bugs, database connections and environment configurations on cloud environments can be time-consuming and expensive. 
 
 
 ## Options
@@ -22,6 +22,8 @@ We will deploy and validate the application locally first, before rolling it out
 
 ## Consequences
 
-This gives us a fast, zero-cost feedback loop during the development process. We would be able to reduce the risk of deploying faulty code to the cloud and minimize the time spent on troubleshooting in the cloud environment. 
-We would not be able to test managed identity and cloud networking configurations in a safe, isolated environment before deploying to the cloud.
-when deploying locally (using kind) there is a also a different type of load balancer and storage implementation compared to the cloud, which can lead to unexpected behavior and additional complexity in managing and maintaining the application.
+- This gives us a fast, zero-cost feedback loop during the development process. such as we can be able to identify and fix a broken manifest, misconfigured liveness/readiness probes, network policies, and also the database backup/restores issues before they reach the cloud.
+
+- We would not be able to test managed identity and cloud networking configurations in a safe, isolated environment before deploying to the cloud.
+
+- The various cloud specific services needs to be tested individually, e.g., kind has no cloud loadbalancer (relying only on kubectl port-forwarding), and local node storage (rather than cloud-based storage; EBS or Azure Disk).
