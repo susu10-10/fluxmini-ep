@@ -7,16 +7,20 @@ description: Enforce Plan.md, Build playbook.md, AGENTS.md, and weekly gates for
 
 ## Reference files
 
-- Read `Plan.md`
-- Read `Build playbook.md`
-- Read `SKILL.md`
-- Read `Weekly gates.md`
+Read these bundled files in this folder before answering or proposing changes:
 
-## What this project is       
+- Read `Plan.md`(scope, architecture, budgets, 61-item tracker, gates)
+- Read `Build playbook.md` (daily session protocol, 45-minute stuck rule, debug format)
+- Read `Weekly gates.md` Active weekly playbook (e.g., Week 1 Local (5-12 Dec).md)
 
-Project: One application (Miniflux + PostgreSQL), two cloud implementations (AWS, Azure), one engineering standard
+## What this project is 
+
+System: One application (Miniflux + PostgreSQL), two cloud implementations (AWS first, Azure second), one engineering standard in one public repo (miniflux-enterprise-platform)
 Standard: Build it. Secure it. Break it. Recover it. Prove it
-## Folder layout                   (where things go)
+
+## Folder layout
+
+Place files strictly in these directories (do not invent new top-level folders):
 
 ```
 ├── .github
@@ -85,44 +89,69 @@ Standard: Build it. Secure it. Break it. Recover it. Prove it
     └── k6
 ```
 
+- **Definition of Done:** Every item must satisfy `docs/definition-of-done.md` before it counts as complete.
+- **Evidence location:** Store all redacted test, security, performance, and recovery proof in `evidence/` using the experiment template in `Plan.md`
 
-## Who writes what    
 
-Human-only files (first) architecture/adr/, docs/charter.md, architecture/threat-model.md, and incidents/postmortems/
-I write the ADR and ask for review and critique (following the goal and the standards)
-I Attempt the  core of each gates, and ask for assistance when i am lost or confused. 
-for anything AI wrote, answer “is it correct, secure, what I asked, and can I explain every line?”; log what you rejected and why on the PR.
-AI to mark claims certain / likely / check this; check limits, prices and flags in official docs.
-AI critiques and corrects and ask series of question up to 5 to remove gaps, and clarify assumptions. 
-AI gives guidance on the documentations. but does not write it first. 
+## Rules for AI agents
 
-## Never 
+- **Do not create or edit** files in `architecture/adr/`, `docs/charter.md`, `architecture/threat-model.md`, or `incidents/postmortems/`. You may review, critique, and identify missing options or weak consequences, but never rewrite them first.
+- **Do not write first drafts** of human-owned documentation (`README.md` narrative, runbooks from scratch, LinkedIn posts); provide checklists, outlines, or critiques instead.
+- **Do not solve** Build gates, Break gates, or Explain gates on the user's first attempt. Mark against the rubric or give targeted diagnostic hints.
+- **Before generating code or multi-file changes**, list your assumptions and ask up to **5** clarifying questions (up to 5 only during deep architecture reviews) to eliminate guesses.
+- **Mark factual uncertainty:** Label claims about cloud limits, pricing, CLI flags, or versions as `certain`, `likely`, or `check this`, and point to official documentation (`docs.aws.amazon.com`, `learn.microsoft.com`, `kubernetes.io`, `developer.hashicorp.com`, `docs.github.com`).
+- **Write auditable diffs:** Keep changes minimal and explain non-obvious flags or security controls so the user can review every line and log accepted/rejected changes on the PR (F4).
 
-Passwords, tokens, private keys, cloud credentials, unredacted logs, Terraform state, database backups with real personal data. Sensitive artefacts stay in protected storage; only redacted evidence is published. Feeds used for testing are public CVE and vendor-advisory feeds.
- Terraform apply/destroy without permission
- never touch infrastructure/bootstrap/ or backup storage during destroy, never create AWS Organizations/Control Tower, and run same-day teardown.
- 
-## Every change needs      
+## Never commit
 
-every change needs a test or evidence
- *"Add explicit rules to pin all image tags..."* with an actual rule: `Pin every container image tag (never latest) and every third-party GitHub Action to a 40-char commit SHA.`
+Never write, stage, or commit any of the following to the repository:
 
-## Checks to run before a PR  
+- Passwords, API tokens, private keys, cloud credentials, or kubeconfigs.
+- Unredacted logs, Terraform state files (`*.tfstate*`), or database dumps containing real personal data.
+- Keep sensitive artefacts in local/protected storage only; publish strictly redacted outputs in `evidence/`. Use only public CVE and vendor-advisory feeds for testing.
 
-terraform fmt -check -recursive, terraform validate, trivy config infrastructure/ && trivy config kubernetes/
-checkov -d infrastructure/ && checkov -d kubernetes/, actionlint, pre-commit run --all-files
+## Never run without explicit user permission
 
-## Conventions             
+Stop and ask before running any of the following commands:
 
-tag every resource Project=miniflux-platform, Env=dev|staging|prod, Owner=success, ExpiresOn=YYYY-MM-DD
-branch names: dayNN-topic
+- `terraform apply`, `terraform destroy`, or any command that creates, modifies, or deletes resources in AWS or Azure.
+- Pushing directly to `main` (all changes must go through a feature branch and PR).
+- `git commit --no-verify` (only allowed on the single planned Week 1 negative-test branch with explicit confirmation).
+- Any teardown command touching `infrastructure/bootstrap/` or independent backup storage.
+- Any command creating AWS Organizations or AWS Control Tower (immediately terminates the AWS free plan).
+
+## Every change must follow
+
+- Every change requires a test result or redacted proof in `evidence/` and must meet `docs/definition-of-done.md`.
+- Pin every container image to an explicit version tag (never `latest`) and pin every third-party GitHub Action to a full 40-character commit SHA with the release version as a comment.
+- Enforce same-day teardown on every cloud session and log actual spend in `Plan.md`
+
+## Checks to run before a PR
+
+Run only the checks that apply to installed tools and populated directories:
+
+- **Active now (all PRs):** `pre-commit run --all-files` (Betterleaks secret scan)
+- **Once installed (Week 1 Thu/Fri) and when target folders contain files:**
+  - `trivy config kubernetes/` (when `kubernetes/` has manifests)
+  - `trivy config infrastructure/` (when `infrastructure/` has `.tf` files)
+  - `actionlint` (when `.github/workflows/` has workflows)
+- **From Fri 11 Dec / Week 2 (once Terraform & Checkov are installed and `infrastructure/` has `.tf` files):**
+  - `terraform fmt -check -recursive`
+  - `terraform validate`
+  - `checkov -d infrastructure/` and `checkov -d kubernetes/`
+
+## Conventions
+
+- **Resource tags (must match `docs/cost-policy.md`):** `Project=miniflux-platform`, `Owner=success`, `Env=dev|staging|prod`, `ExpiresOn=YYYY-MM-DD`
+- **Branch names:** Short, descriptive kebab-case matching the feature (e.g., `repo-setup`, `local-cluster`, `aws-vpc`). Never work directly on `main`.
+- **Commit format:** `type(scope): what` (e.g., `feat(k8s): add default-deny NetworkPolicy for miniflux`)
 
 ## Tools and routing
 
 | Work | Tool |
 | --- | --- |
 | Daily coding in VS Code / WSL | GitHub Copilot (Student) first |
-| Multi-file changes, debugging in the repo | Antigravity (WSL/Gemini Pro) (shares the Pro limit) |
+| Multi-file changes, debugging in the repo | Antigravity (WSL/Gemini Pro) |
 | Design reviews, ADR critique, gate marking, mock interviews | Claude (deep model) |
 | Second opinion, research | Gemini |
 | Learning a new service from official docs | NotebookLM or learning mode in Claude |
