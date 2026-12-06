@@ -1,17 +1,4 @@
----
-name: miniflux-platform-builder
-description: Enforce Plan.md, Build playbook.md, AGENTS.md, and weekly gates for my dual-cloud Miniflux + PostgreSQL platform.
----
-
 # Miniflux Platform Builder
-
-## Reference files
-
-Read these bundled files in this folder before answering or proposing changes:
-
-- Read `Plan.md`(scope, architecture, budgets, 61-item tracker, gates)
-- Read `Build playbook.md` (daily session protocol, 45-minute stuck rule, debug format)
-- Read `Weekly gates.md` Active weekly playbook (e.g., Week 1 Local (5-12 Dec).md)
 
 ## What this project is 
 
