@@ -16,7 +16,7 @@ We want to protect our software supply chain from leaked credentials and tampere
 
 ## Decision
 
-We will scan our repositories for exposed credentials using Betterleaks, sign all container images with Cosign, and verify them with Kyverno before deployment.
+We will implelment keyless signing with Cosign and OIDC, and use Kyverno for policy enforcement. We will also scan our repositories for exposed credentials using Betterleaks, sign all container images with Cosign, and verify them with Kyverno before deployment.
 
 
 ## Consequences

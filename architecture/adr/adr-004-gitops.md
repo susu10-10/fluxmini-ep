@@ -21,5 +21,5 @@ We will adopt the pull-based GitOps workflow with ArgoCD. ArgoCD runs inside the
 ## Consequences
 
 Cluster credentials stay inside the cluster or a dedicated vault, which reduceds any attack surface or sensitive information getting exposed. 
-Changes promoted through the GitOps process are automatically synced through dev/staging (automatically) and production environment (manual approval needed) via the GitOps workflow.
-Creating an additional cluster component for argocd, and sensitive values/secrets cannot be stored in plain text and as such needs a safe vaults for storage and retrievl
+Changes promoted through the GitOps process are automatically synced through dev/staging (automatically) and production environment (manual approval needed, using a two step process and an optional guardrails of rejecting outside of the approved maintenance hours) via the GitOps workflow.
+Creating an additional cluster component for argocd, and sensitive values/secrets cannot be stored in plain text and as such needs a safe vaults for storage and retrieval

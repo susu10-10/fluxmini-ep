@@ -24,3 +24,4 @@ We will deploy and validate the application locally first, before rolling it out
 
 This gives us a fast, zero-cost feedback loop during the development process. We would be able to reduce the risk of deploying faulty code to the cloud and minimize the time spent on troubleshooting in the cloud environment. 
 We would not be able to test managed identity and cloud networking configurations in a safe, isolated environment before deploying to the cloud.
+when deploying locally (using kind) there is a also a different type of load balancer and storage implementation compared to the cloud, which can lead to unexpected behavior and additional complexity in managing and maintaining the application.
