@@ -4,7 +4,7 @@ Experiment ID: SEC-008
 Objective: Prevent direct pushes to the main branch.
 Hypothesis: Blocking direct pushes to the main branch to help ensure that all changes are reviewed and approved before being merged into the production environment.
 Environment: local kind 
-Test: ![Security - Main Branch Protection](evidence/security/SEC-008-main-branch-protection.png)
+Test: ![Security - Main Branch Protection](SEC-008-main-branch-protection.png)
 Evidence: 
 ```
 suu@SU-FLEX:~/miniflux-ep$ git status
@@ -37,5 +37,4 @@ To github.com:susu10-10/fluxmini-ep.git
  ! [remote rejected] main -> main (push declined due to repository rule violations)
 error: failed to push some refs to 'github.com:susu10-10/fluxmini-ep.git'
 ```
-Result: ![Security - Main Branch Protection](evidence/security/SEC-008-main-branch-protection.png)
-
+Result: ![Security - Main Branch Protection](SEC-008-main-branch-protection.png)
